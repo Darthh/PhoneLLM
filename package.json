@@ -1,0 +1,11 @@
+{
+  "name": "phonellm",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}
