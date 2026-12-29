@@ -4,7 +4,7 @@
 
 A lightweight, mobile-first chat interface for the [Ollama](https://ollama.com/) models running on your computer. Open it in your phone’s browser and chat over your home Wi-Fi, with a familiar dark interface, streaming replies, and conversations that stay in your browser.
 
-No frontend framework, build step, Python packages, or API key required for local models.
+No frontend framework, Python packages, or API key required for local models. Running PhoneLLM needs no build step.
 
 <p align="center">
   <img src="docs/welcome.png" width="280" alt="PhoneLLM welcome screen with conversation starters and a rounded message composer">
@@ -110,8 +110,11 @@ The server listens on all network interfaces and has no authentication or HTTPS.
 PhoneLLM/
 ├── index.html       # Accessible app structure and local SVG icons
 ├── styles.css       # Mobile-first dark interface and responsive layouts
-├── app.js           # Chat state, browser storage, model picker, streaming
+├── app.ts           # Chat state, browser storage, model picker, streaming
+├── app.js           # Generated from app.ts; committed so the page runs without a build
 ├── serve.py         # Standard-library HTTP server and Ollama proxy
+├── package.json     # TypeScript tooling for editing the frontend
+├── tsconfig.json
 ├── firewall.ps1     # Optional Windows Private-network firewall rule
 ├── docs/            # Interface screenshots
 └── README.md
@@ -132,13 +135,15 @@ To change the server port or Ollama address, edit `PORT` or `OLLAMA` in `serve.p
 
 ## Development checks
 
-There is no build step. Check JavaScript syntax with:
+The committed `app.js` is compiled from `app.ts`, so PhoneLLM runs with Python alone. To edit the frontend, install Node.js and run these commands from the repository root:
 
 ```sh
-node --check app.js
+npm ci           # install the TypeScript compiler
+npm test         # type-check without writing files
+npm run build    # regenerate app.js
 ```
 
-Node.js is only needed for this optional syntax check, not for running PhoneLLM.
+Commit the regenerated `app.js` with changes to `app.ts`.
 
 With the server running, open [localhost:8080/#selftest](http://localhost:8080/#selftest) to run the built-in stream parser check. It tests split JSON lines, a split multibyte character, and a final line without a newline. A toast reports the result, and `document.documentElement.dataset.selftest` becomes `passed` or `failed`.
 
